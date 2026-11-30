@@ -1,9 +1,15 @@
 # Advent Quiz Calendar: the film
 
-A 24-second, 1920×1080, 60 fps motion-graphics video of the site
-https://semui01.github.io/advent-calendar/, made from this repository's own source.
-It is a deterministic canvas film (`film.html`) rendered frame by frame in headless Chromium,
-with a score synthesised in numpy (`score.py`) from the film's own cue times.
+A 24-second motion-graphics video of the site https://semui01.github.io/advent-calendar/, made from
+this repository's own source, in two formats:
+
+- `advent-quiz-calendar.mp4`: 16:9, 1920×1080, 60 fps, for laptops, TVs and YouTube (`film.html`).
+- `advent-quiz-calendar-vertical.mp4`: 9:16, 1080×1920, 30 fps, for phones: Reels, Shorts, TikTok and
+  WhatsApp status (`film-vertical.html`).
+
+Both are the same deterministic canvas film (`film.js`, whose layout switches on
+`window.FILM_FORMAT`). It is rendered frame by frame in headless Chromium, with a score synthesised in
+numpy (`score.py`) from the film's own cue times. The two formats share every beat and timing.
 
 The live URL was not reachable from the build machine (network policy), so the site was served
 locally from this repository (the same files GitHub Pages serves) and screenshotted with Playwright.
@@ -12,12 +18,13 @@ locally from this repository (the same files GitHub Pages serves) and screenshot
 
 ```bash
 cd video
-./build.sh /tmp/frames advent-quiz-calendar.mp4        # ~5–10 min; writes the MP4, a poster and check sheets
-DRAFT=1 ./build.sh /tmp/draft draft.mp4                # ~1.5 min preview with every check
+./build.sh /tmp/frames advent-quiz-calendar.mp4        # 16:9, ~5–10 min; writes the MP4, a poster and check sheets
+FILM=film-vertical.html ./build.sh /tmp/vframes advent-quiz-calendar-vertical.mp4   # 9:16, phone sound profile, −14 LUFS
+DRAFT=1 ./build.sh /tmp/draft draft.mp4                # ~1.5 min preview with every check (add FILM=… for 9:16)
 node tools/stills.mjs --every 0.5 --sheet sheet.jpg     # contact sheet
 ```
 
-Open `film.html` in a browser for a live preview (space = play/pause, ←/→ = step a frame).
+Open `film.html` or `film-vertical.html` in a browser for a live preview (space = play/pause, ←/→ = step a frame).
 Needs Node 18+, Playwright with Chromium, ffmpeg and Python 3 with numpy. Fonts are vendored in `fonts/`.
 
 ## Storyboard as built
@@ -31,6 +38,22 @@ Needs Node 18+, Playwright with Chromium, ffmpeg and Python 3 with numpy. Fonts 
 | 5 | 13.5–18.2 | A guess is handwritten, then a locked panel appears. The moon sets, the sun rises and the date turns to "Wed 2 Dec". The lock opens, "Did you get it?" appears, "Got it" is pressed and a star flies to the score (0 → 1). | "Guess today, answer tomorrow." · "I know this one!" · "Did you get it?" · "Got it" · "Not this time" | The card shrinks back into door 1, whose foil swings open to show "Solved" | Pen scratching, page-turn swish, the site's ding on unlock, chime and a rising bell run for the star |
 | 6 | 18.2–21.2 | The camera pans to door 24, which shakes on its lock. | "No peeking!" | A gold bloom from door 24 | The site's bonk, a riser |
 | 7 | 21.2–24 | End card: the whole calendar ready for tomorrow, door 1 glowing "Today". Holds 1.7 s once complete. | "Door 1 opens 1 December." · semui01.github.io/advent-calendar | — | A boom, then "jingle all the way" on bells and a C-major arpeggio on the link |
+
+## The 9:16 version
+
+The story and timings are the same. The layout follows phone rules: text is at least 30 px, nothing
+sits in the top 11.5% or bottom 20% (status bar, captions, app buttons), headlines go in a centred top
+band, and the picture goes in the middle.
+
+- The gift is larger and the moon moves to the top-left corner.
+- The board fills the frame for the title reveal, then pulls back under the headline for the doors. The
+  board's subtitle and the "Today" flag are drawn larger so they stay at least 30 px.
+- The scratch card sits under the headline. "Guess today, answer tomorrow." fits on two lines.
+- "No peeking!" is the site's own toast (a cream pill low in the frame). The camera pushes in on door 24
+  with the board's title out of shot.
+- The end card stacks the date and link above the whole calendar.
+- Sound: the same score through the phone profile (high-pass at 110 Hz, presence lift around 3 kHz),
+  normalised to −14 LUFS.
 
 ## Every on-screen fact, and where it comes from
 
@@ -89,3 +112,16 @@ Synthesised in `score.py` (numpy only). Key of C major; bed C → F → Am7 → 
 - Text: 27 elements and 54 words (2.3 words/s). Every element is sharp long enough to read, with no
   overlaps and nothing smaller than 15 px. The end card is complete 1.7 s before the last frame.
 - Not verified: nobody has listened to the mix. It was checked by measurement only.
+
+### 9:16 version (`advent-quiz-calendar-vertical.mp4`, `FILM=film-vertical.html`)
+
+- Video: 1080×1920, 30 fps, 24.000 s. Render: 720 frames, 87 s on 4 cores.
+- Picture: median luma 0.26, bright enough for phones.
+- Audio (phone profile): −14.0 LUFS integrated, −2.4 dBTP, LRA 4.2 LU. 1% of energy below 60 Hz and 3%
+  below 120 Hz.
+- Sync: the 24 door pops have a median offset of +0.1 ms.
+- Text: 25 elements and 54 words. Everything is at least 30 px and readable long enough, with no overlaps.
+- One remaining medium note: for the first 3 frames (0.1 s) the gift tag's text passes through the top
+  status-bar zone as the gift drops in from above. It's in motion and not meant to be read there.
+- The 16:9 film was re-rendered at 13 sample frames after the code was shared between both formats.
+  All are pixel-identical to the delivered MP4.

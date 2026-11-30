@@ -129,7 +129,7 @@ t0, t1 = cues['tilt']
 sc.add(whoosh(t1 - t0, 1600, 500, q=.6, peak=.4), t0, .12, rev=.3)
 scale = ['C4', 'D4', 'E4', 'G4', 'A4', 'C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6']
 for tp, day, x in zip(cues['pops'], cues['popDays'], cues['popX']):
-    pan = -.6 + 1.2 * (x - .4) / .5
+    pan = max(-.8, min(.8, -.6 + 1.2 * (x - .4) / .5))   # the 9:16 frame is narrower
     deg = (day - 1) // 2
     milestone = day in (1, 24)
     sc.add(mallet(hz(scale[deg]), .6, .16), tp, .16 if milestone else .1, pan, rev=.4)
