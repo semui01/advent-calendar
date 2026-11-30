@@ -28,9 +28,9 @@ window.ADVENT_CONFIG = {
   startDate: '2026-12-01', // door 1 opens on this date (YYYY-MM-DD)
   totalDays: 24,
   locale: 'en-GB',
-  // While true, you can test any day by adding ?preview=2026-12-05 to the
-  // address. Switch it to false once you're happy, so nobody can peek ahead.
-  allowPreview: true,
+  // Off, so nobody can peek ahead. Set to true to test any day by adding
+  // ?preview=2026-12-05 to the address (remember to switch it off again).
+  allowPreview: false,
 };
 
 window.ADVENT_QUIZZES = {
