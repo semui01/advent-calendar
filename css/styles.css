@@ -581,8 +581,9 @@ button { font: inherit; color: inherit; }
 .answer-label { margin: 0 0 4px; display: flex; align-items: center; gap: 6px; font-weight: 900; font-size: 14px; color: var(--green); }
 .answer-label .ico { width: 18px; height: 18px; }
 .answer-main { margin: 0; font: 800 clamp(24px, 6vw, 30px)/1.12 var(--font-display); letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
-.answer-parts { list-style: none; margin: 6px 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5em, 1fr)); gap: 6px 14px; }
+.answer-parts { list-style: none; margin: 6px 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11em), 1fr)); gap: 6px 14px; }
 .answer-parts li { font: 800 21px/1.2 var(--font-display); }
+.answer-main:focus { outline: none; }
 .answer-details { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 .answer-details li { padding: 6px 10px; border-radius: 8px; background: var(--paper); font-size: 15px; font-weight: 700; }
 .answer-why { margin: 10px 0 0; font-size: 16px; color: #4b3a30; text-wrap: pretty; }
